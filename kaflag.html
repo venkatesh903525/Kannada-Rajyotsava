@@ -85,19 +85,24 @@
   </audio> -->
 
   <!-- Option 2: Local Music File -->
-  <audio id="bgMusic" autoplay loop>
-    <source src="C:\Users\Venka\Downloads\karnataka rajyotsava.mp4" type="audio/mpeg">
-    Your browser does not support the audio element.
-  </audio>
+  <audio id="bgMusic" loop>
+  <source src="C:\Users\Venka\Downloads\karnataka rajyotsava.mp4" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
 
-  <script>
-    // Some browsers block autoplay; this ensures it starts when clicked
-    document.body.addEventListener('click', () => {
-      const music = document.getElementById('bgMusic');
-      if (music.paused) {
-        music.play();
-      }
+<script>
+  const music = document.getElementById('bgMusic');
+
+  // Try autoplay once loaded
+  window.addEventListener('load', () => {
+    music.play().catch(() => {
+      console.log("Autoplay blocked. Click anywhere to start music.");
     });
-  </script>
-</body>
-</html>
+  });
+
+  // Allow manual start if blocked
+  document.body.addEventListener('click', () => {
+    if (music.paused) music.play();
+  });
+</script>
+
