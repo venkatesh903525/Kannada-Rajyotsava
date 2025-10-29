@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karnataka Flag with Music</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .flag {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      animation: wave 4s ease-in-out infinite;
+      transform-origin: left center;
+    }
+
+    .top {
+      background-color: #ffcc00; /* Yellow */
+      height: 50%;
+      width: 100%;
+    }
+
+    .bottom {
+      background-color: #ff0000; /* Red */
+      height: 50%;
+      width: 100%;
+    }
+
+    /* Waving effect */
+    @keyframes wave {
+      0%   { transform: perspective(800px) rotateY(0deg); }
+      25%  { transform: perspective(800px) rotateY(2deg); }
+      50%  { transform: perspective(800px) rotateY(0deg); }
+      75%  { transform: perspective(800px) rotateY(-2deg); }
+      100% { transform: perspective(800px) rotateY(0deg); }
+    }
+
+    /* Text */
+    h1 {
+      position: absolute;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    /* Optional instruction */
+    p {
+      position: absolute;
+      bottom: 30px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 1.1em;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="flag">
+    <div class="top"></div>
+    <div class="bottom"></div>
+  </div>
+
+  <!-- Audio Section -->
+  <!-- Option 1: Online Music (use a direct MP3 URL) -->
+  <!-- Example: -->
+  <!-- <audio autoplay loop>
+    <source src="https://example.com/karnataka-anthem.mp3" type="audio/mpeg">
+  </audio> -->
+
+  <!-- Option 2: Local Music File -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="C:\Users\Venka\Downloads\karnataka rajyotsava.mp4" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Some browsers block autoplay; this ensures it starts when clicked
+    document.body.addEventListener('click', () => {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) {
+        music.play();
+      }
+    });
+  </script>
+</body>
+</html>
